@@ -11,7 +11,7 @@ export default async function BriefsPage() {
   if (!viewer) return <SignedOut />;
   const briefs = await listBriefs(viewer.sub);
   return (
-    <main className="shell section">
+    <main className="shell section reveal">
       <div className="section-head">
         <div>
           <div className="kicker">Campaigns</div>
@@ -21,17 +21,17 @@ export default async function BriefsPage() {
           New brief
         </Link>
       </div>
-      <div className="grid-2">
+      <div className="grid-2 stagger">
         {briefs.map((brief) => (
           <Link key={brief.id} href={`/briefs/${brief.id}`} className="card">
+            <div className="micro">{brief.brand} · {brief.platform}</div>
             <div className="row">
               <strong>{brief.title}</strong>
               {brief.sample ? <StatusPill value="sample" /> : null}
             </div>
-            <p>
-              {brief.brand} · {brief.platform}
-            </p>
-            <p>{brief.talkingPoints.length} talking points · promo {brief.promoCode || "none"}</p>
+            <div className="well" style={{ marginTop: 12 }}>
+              <div className="micro">{brief.talkingPoints.length} talking points · promo {brief.promoCode || "none"}</div>
+            </div>
           </Link>
         ))}
       </div>

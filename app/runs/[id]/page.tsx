@@ -13,7 +13,7 @@ export default async function RunPage({ params }: { params: Promise<{ id: string
   const run = await getRun(id, viewer.sub);
   if (!run) notFound();
   return (
-    <main className="shell section">
+    <main className="shell section reveal">
       <RunView initial={run} />
     </main>
   );

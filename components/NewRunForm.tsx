@@ -34,6 +34,7 @@ export function NewRunForm({ briefs }: { briefs: CampaignBrief[] }) {
 
   return (
     <form className="card form" onSubmit={onSubmit}>
+      <div className="micro">Delivery check</div>
       <label>
         Campaign brief
         <select value={briefId} onChange={(e) => setBriefId(e.target.value)} required>

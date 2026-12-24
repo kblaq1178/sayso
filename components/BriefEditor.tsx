@@ -60,6 +60,7 @@ export function BriefEditor({ brief }: { brief?: CampaignBrief }) {
 
   return (
     <form className="card form" onSubmit={onSubmit}>
+      <div className="micro">Campaign brief</div>
       <label>
         Title
         <input value={title} onChange={(e) => setTitle(e.target.value)} required />

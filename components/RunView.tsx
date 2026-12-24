@@ -44,13 +44,18 @@ export function RunView({ initial }: { initial: RunRecord }) {
   const hashRows = useMemo(() => run.subnets, [run.subnets]);
 
   return (
-    <div style={{ display: "grid", gap: 18, minWidth: 0 }}>
-      <div className="card">
+    <div className="stagger" style={{ display: "grid", gap: 18, minWidth: 0 }}>
+      <div className="card ink">
         <div className="row" style={{ justifyContent: "space-between" }}>
-          <div>
+          <div className="run-title">
             <div className="kicker">{run.briefTitle}</div>
             <h1 className="filename" style={{ fontSize: 40 }}>{run.originalFilename}</h1>
             <p className="muted">{run.message}</p>
+            {run.status === "queued" || run.status === "running" ? (
+              <div className="progress" aria-hidden="true">
+                <span />
+              </div>
+            ) : null}
           </div>
           <div className="row">
             <StatusPill value={run.status} />
@@ -81,19 +86,25 @@ export function RunView({ initial }: { initial: RunRecord }) {
         </div>
       </div>
 
-      <div className="grid-2">
-        <div className="card">
+      <div className="bento">
+        <div className="card span-7">
+          <div className="micro">Vidaio · SN85</div>
           <h2>File size</h2>
-          <p>Before: {formatBytes(before)}</p>
+          <div className="well" style={{ marginTop: 12 }}>
+            <div className="micro">Before {formatBytes(before)}</div>
+          </div>
           {hasCompressedOutput && after != null ? (
-            <p>After: {formatBytes(after)}</p>
+            <div className="well" style={{ marginTop: 8 }}>
+              <div className="micro">After {formatBytes(after)}</div>
+            </div>
           ) : compressionSkipped ? (
             <p>Vidaio reported the video was already efficient. The original upload is the delivered file.</p>
           ) : (
             <p>Compression not verified. No compressed file was produced.</p>
           )}
         </div>
-        <div className="card">
+        <div className="card ink span-5">
+          <div className="micro">Verdict</div>
           <h2>Compliance</h2>
           {score ? (
             <>
@@ -111,12 +122,13 @@ export function RunView({ initial }: { initial: RunRecord }) {
       </div>
 
       <div className="card">
+        <div className="micro">Vidaio · SN85</div>
         <h2>Transcript</h2>
         {run.transcript ? (
-          <div className="transcript">
+          <div className="transcript well">
             {run.transcript.segments.map((segment, index) => (
               <div className="line" key={`${segment.start}-${index}`}>
-                <button type="button" onClick={() => seek(formatTimestamp(segment.start))}>
+                <button className="micro" type="button" onClick={() => seek(formatTimestamp(segment.start))}>
                   {formatTimestamp(segment.start)}
                 </button>
                 <div>
@@ -135,6 +147,7 @@ export function RunView({ initial }: { initial: RunRecord }) {
       </div>
 
       <div className="card">
+        <div className="micro">Kitani · SN132</div>
         <h2>Brief scorecard</h2>
         {score ? (
           score.items.map((item) => (
@@ -143,7 +156,7 @@ export function RunView({ initial }: { initial: RunRecord }) {
                 <StatusPill value={item.status} />
                 <strong>{item.label}</strong>
                 {item.timestamp ? (
-                  <button className="btn-ghost" type="button" onClick={() => seek(item.timestamp)}>
+                  <button className="btn-ghost micro" type="button" onClick={() => seek(item.timestamp)}>
                     {item.timestamp}
                   </button>
                 ) : null}
@@ -158,6 +171,7 @@ export function RunView({ initial }: { initial: RunRecord }) {
       </div>
 
       <div className="card">
+        <div className="micro">Kitani · SN132</div>
         <h2>Flagged claims</h2>
         {score?.prohibited.length ? (
           score.prohibited.map((item) => (
@@ -166,7 +180,7 @@ export function RunView({ initial }: { initial: RunRecord }) {
                 <StatusPill value="fail" />
                 <strong>{item.label}</strong>
                 {item.timestamp ? (
-                  <button className="btn-ghost" type="button" onClick={() => seek(item.timestamp)}>
+                  <button className="btn-ghost micro" type="button" onClick={() => seek(item.timestamp)}>
                     {item.timestamp}
                   </button>
                 ) : null}
@@ -187,6 +201,7 @@ export function RunView({ initial }: { initial: RunRecord }) {
       </div>
 
       <div className="card">
+        <div className="micro">Subnet telemetry</div>
         <h2>Subnet execution</h2>
         <SubnetExecution rows={hashRows} />
       </div>

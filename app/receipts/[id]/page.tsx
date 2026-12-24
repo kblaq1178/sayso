@@ -21,7 +21,7 @@ export default async function ReceiptPage({ params }: { params: Promise<{ id: st
   const compressionSkipped = compressionWasSkipped(run);
 
   return (
-    <main className="shell section">
+    <main className="shell section reveal">
       <div className="kicker">Delivery receipt</div>
       <h1 style={{ fontSize: 44 }}>{run.briefTitle}</h1>
       <p className="lede">
@@ -39,24 +39,36 @@ export default async function ReceiptPage({ params }: { params: Promise<{ id: st
         </a>
       </div>
 
-      <div className="grid-2">
-        <div className="card">
+      <div className="bento stagger">
+        <div className="card ink span-5">
+          <div className="micro">Delivery receipt</div>
           <h2>Receipt</h2>
-          <p>Receipt ID: <span className="mono">{run.receiptId}</span></p>
-          <p>Run ID: <span className="mono">{run.id}</span></p>
+          <div className="well hash-row" style={{ marginTop: 12 }}>
+            <span className="micro">Receipt ID</span>
+            <span className="mono">{run.receiptId}</span>
+          </div>
+          <div className="well hash-row" style={{ marginTop: 8 }}>
+            <span className="micro">Run ID</span>
+            <span className="mono">{run.id}</span>
+          </div>
           <p>
             Original file: <span className="filename">{run.originalFilename}</span>
           </p>
-          <p>Original size: {formatBytes(run.originalBytes)}</p>
+          <div className="well" style={{ marginTop: 8 }}>
+            <div className="micro">Original {formatBytes(run.originalBytes)}</div>
+          </div>
           {hasCompressedOutput && run.compression?.afterBytes != null ? (
-            <p>Compressed size: {formatBytes(run.compression.afterBytes)}</p>
+            <div className="well" style={{ marginTop: 8 }}>
+              <div className="micro">Compressed {formatBytes(run.compression.afterBytes)}</div>
+            </div>
           ) : compressionSkipped ? (
             <p>Vidaio reported the video was already efficient. The original upload is the delivered file.</p>
           ) : (
             <p>Compressed size: UNVERIFIED</p>
           )}
         </div>
-        <div className="card">
+        <div className="card span-7">
+          <div className="micro">Playback</div>
           <h2>Playback</h2>
           {compressed ? (
             <>
@@ -81,6 +93,7 @@ export default async function ReceiptPage({ params }: { params: Promise<{ id: st
       </div>
 
       <div className="card" style={{ marginTop: 16 }}>
+        <div className="micro">Subnet telemetry</div>
         <h2>Per-subnet execution</h2>
         <SubnetExecution rows={run.subnets} />
       </div>

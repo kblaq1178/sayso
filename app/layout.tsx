@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Fraunces, Outfit, IBM_Plex_Mono } from "next/font/google";
+import { Inter, IBM_Plex_Mono } from "next/font/google";
 import Link from "next/link";
+import { Nav } from "@/components/Nav";
 import "./globals.css";
 
-const sans = Outfit({ subsets: ["latin"], variable: "--font-sans" });
-const serif = Fraunces({ subsets: ["latin"], variable: "--font-serif" });
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
@@ -16,18 +16,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
+      <body className={`${sans.variable} ${mono.variable}`}>
         <header className="topbar">
           <div className="shell topbar-inner">
             <Link href="/" className="brand">
               <strong>Sayso</strong>
               <span>Check the cut before the brand sees it</span>
             </Link>
-            <nav className="nav">
-              <Link href="/">Home</Link>
-              <Link href="/briefs">Briefs</Link>
-              <Link href="/runs/new">New check</Link>
-            </nav>
+            <Nav />
           </div>
         </header>
         {children}

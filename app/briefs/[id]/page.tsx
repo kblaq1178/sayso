@@ -13,10 +13,12 @@ export default async function BriefPage({ params }: { params: Promise<{ id: stri
   const brief = await getBrief(id, viewer.sub);
   if (!brief) notFound();
   return (
-    <main className="shell section">
+    <main className="shell section reveal">
       <div className="kicker">{brief.brand}</div>
       <h1 style={{ fontSize: 42, marginBottom: 18 }}>{brief.title}</h1>
-      <BriefEditor brief={brief} />
+      <div className="stagger">
+        <BriefEditor brief={brief} />
+      </div>
     </main>
   );
 }
